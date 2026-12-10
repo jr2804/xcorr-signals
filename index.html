@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="./assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.4">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="./assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
@@ -65,7 +65,7 @@
     
       <link rel="stylesheet" href="./assets/stylesheets/figures.css">
     
-    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
   
@@ -1485,6 +1485,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-problem-does-this-solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What problem does this solve?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-does" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1519,10 +1541,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#python-api" class="md-nav__link">
+  <a href="#single-delay-from-python" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Python API
+        Single delay from Python
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delay-over-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Delay over time
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi-channel-pairing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multi-channel pairing
       </span>
     </span>
   </a>
@@ -1542,6 +1586,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limitations
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -1674,6 +1729,8 @@
 <p>Fast cross-correlation for estimating and compensating time delay between
 audio signal channels. A Rust DSP core exposed through a Python API and CLI.</p>
 </blockquote>
+<!-- BANNER: 21:9 hero image, centered, width=100% -->
+
 <!-- markdownlint-disable MD033 -->
 <p align="center">
   <a href="https://pypi.org/project/xcorr-signals/"><img alt="PyPI" src="https://img.shields.io/pypi/v/xcorr-signals"></a>
@@ -1684,6 +1741,38 @@ audio signal channels. A Rust DSP core exposed through a Python API and CLI.</p>
 <!-- markdownlint-enable MD033 -->
 
 <hr />
+<h2 id="what-problem-does-this-solve">What problem does this solve?<a class="headerlink" href="#what-problem-does-this-solve" title="Permanent link">&para;</a></h2>
+<p>If two recordings of the same event are a few samples apart, aligning them by
+hand is slow and unreliable. <code>xcorr-signals</code> measures that offset directly:</p>
+<ul>
+<li><strong>Constant offset</strong> — one delay per channel from
+  <code>determine_delay_from_average_py</code>.</li>
+<li><strong>Changing offset</strong> — a per-frame delay track from
+  <code>determine_delay_vs_time_py</code>.</li>
+<li><strong>Cleanup</strong> — zero-pad both files into alignment with the CLI's
+  <code>compensate-delay</code> command.</li>
+</ul>
+<p>The measurement runs in a Rust DSP core (FFT cross-correlation, real Hilbert
+envelope, scaling) exposed through PyO3/NumPy, with a Typer CLI and a
+NumPy-compatible Python API.</p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#what-problem-does-this-solve">What problem does this solve?</a></li>
+<li><a href="#what-it-does">What it does</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#single-delay-from-python">Single delay from Python</a></li>
+<li><a href="#delay-over-time">Delay over time</a></li>
+<li><a href="#multi-channel-pairing">Multi-channel pairing</a></li>
+<li><a href="#cli">CLI</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#environment-variables">Environment variables</a></li>
+<li><a href="#documentation">Documentation</a></li>
+<li><a href="#development">Development</a></li>
+<li><a href="#cicd">CI/CD</a></li>
+<li><a href="#contributing">Contributing</a></li>
+<li><a href="#license">License</a></li>
+</ul>
 <h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
 <p><code>xcorr-signals</code> measures the time delay between a test audio signal and a
 reference — a common task in acoustics, speech quality assessment, and
@@ -1710,31 +1799,90 @@ uv<span class="w"> </span>run<span class="w"> </span>maturin<span class="w"> </s
 </code></pre></div>
 <p>Requires <strong>Python 3.13+</strong> and a Rust toolchain (for source builds).</p>
 <h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
-<h3 id="python-api">Python API<a class="headerlink" href="#python-api" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">xcorr_signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">xcorr</span><span class="p">,</span> <span class="n">determine_delay_from_average_py</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<p>The examples generate a known delay, then measure it. They use a noise burst
+with leading silence; a periodic tone would make the correlation peak
+ambiguous (see <a href="#limitations">Limitations</a>).</p>
+<h3 id="single-delay-from-python">Single delay from Python<a class="headerlink" href="#single-delay-from-python" title="Permanent link">&para;</a></h3>
+<p><code>determine_delay_from_average_py</code> averages the correlation over frames and
+returns one delay per signal channel:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xcorr_signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">determine_delay_from_average_py</span>
 
 <span class="n">fs</span> <span class="o">=</span> <span class="mi">48_000</span>
 <span class="n">n</span> <span class="o">=</span> <span class="n">fs</span>  <span class="c1"># 1 second of audio</span>
 
-<span class="c1"># Create a test signal and a delayed reference</span>
-<span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="n">reference</span><span class="p">[</span><span class="mi">64</span><span class="p">:]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">64</span><span class="p">)</span>  <span class="c1"># noise burst, leading silence</span>
 <span class="n">test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<span class="n">test</span><span class="p">[</span><span class="mi">240</span><span class="p">:]</span> <span class="o">=</span> <span class="n">reference</span><span class="p">[:</span><span class="o">-</span><span class="mi">240</span><span class="p">]</span>  <span class="c1"># 5 ms delay @ 48 kHz</span>
+<span class="n">test</span><span class="p">[</span><span class="mi">240</span><span class="p">:]</span> <span class="o">=</span> <span class="n">reference</span><span class="p">[:</span><span class="o">-</span><span class="mi">240</span><span class="p">]</span>  <span class="c1"># delay test by 240 samples = 5 ms</span>
 
-<span class="c1"># Estimate the delay</span>
 <span class="n">delay</span> <span class="o">=</span> <span class="n">determine_delay_from_average_py</span><span class="p">(</span>
-    <span class="n">test</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">reference</span><span class="p">,</span>
-    <span class="n">frame_size</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">hop_size</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">n_lags</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">scaling</span><span class="o">=</span><span class="s2">"normalized"</span>
+    <span class="n">test</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>  <span class="c1"># (samples, channels)</span>
+    <span class="n">reference</span><span class="p">,</span>
+    <span class="n">frame_size</span><span class="o">=</span><span class="n">n</span><span class="p">,</span>         <span class="c1"># one frame over the whole signal</span>
+    <span class="n">hop_size</span><span class="o">=</span><span class="n">n</span><span class="p">,</span>
+    <span class="n">n_lags</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>          <span class="c1"># search ±1000 samples</span>
+    <span class="n">scaling</span><span class="o">=</span><span class="s2">"normalized"</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Estimated delay: </span><span class="si">{</span><span class="n">delay</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> samples (</span><span class="si">{</span><span class="n">delay</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">fs</span><span class="o">*</span><span class="mi">1000</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> ms)"</span><span class="p">)</span>
-<span class="c1"># → Estimated delay: 240.0 samples (5.000 ms)  (array — one value per channel)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">delay</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> samples = </span><span class="si">{</span><span class="n">delay</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fs</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
 </code></pre></div>
-<h3 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># Estimate a single delay</span>
-xcorr-signals<span class="w"> </span>delay-from-average<span class="w"> </span>test.wav<span class="w"> </span>reference.wav
+<p>Output:</p>
+<div class="highlight"><pre><span></span><code>[240.]
+240.0 samples = 5.000 ms
+</code></pre></div>
+<h3 id="delay-over-time">Delay over time<a class="headerlink" href="#delay-over-time" title="Permanent link">&para;</a></h3>
+<p>When the delay can drift, <code>determine_delay_vs_time_py</code> correlates each frame
+and exposes the peak lag per frame in <code>result.frames[channel]</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">xcorr_signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">determine_delay_vs_time_py</span>
 
-<span class="c1"># Track delay over time (per-frame)</span>
+<span class="n">track</span> <span class="o">=</span> <span class="n">determine_delay_vs_time_py</span><span class="p">(</span>
+    <span class="n">test</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">reference</span><span class="p">,</span>
+    <span class="n">frame_size</span><span class="o">=</span><span class="mi">9600</span><span class="p">,</span>       <span class="c1"># 200 ms @ 48 kHz</span>
+    <span class="n">hop_size</span><span class="o">=</span><span class="mi">9600</span><span class="p">,</span>
+    <span class="n">n_lags</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">scaling</span><span class="o">=</span><span class="s2">"normalized"</span><span class="p">,</span>
+    <span class="n">reliability_threshold</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">lags</span><span class="p">[</span><span class="n">frame</span><span class="o">.</span><span class="n">peak_index</span><span class="p">])</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">track</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+</code></pre></div>
+<p>Output:</p>
+<div class="highlight"><pre><span></span><code>[240, 240, 240, 240, 240]
+</code></pre></div>
+<h3 id="multi-channel-pairing">Multi-channel pairing<a class="headerlink" href="#multi-channel-pairing" title="Permanent link">&para;</a></h3>
+<p><code>determine_delay_multi_channel</code> returns the dominant pair as
+<code>(best_delay, best_channel, peak)</code>, where the channel index is 0-based. With
+one reference channel, every test channel is paired against it:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">xcorr_signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">determine_delay_multi_channel</span>
+
+<span class="n">noise</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+<span class="n">best_delay</span><span class="p">,</span> <span class="n">best_channel</span><span class="p">,</span> <span class="n">peak</span> <span class="o">=</span> <span class="n">determine_delay_multi_channel</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">noise</span><span class="p">,</span> <span class="n">test</span><span class="p">]),</span>  <span class="c1"># 2 test channels</span>
+    <span class="n">reference</span><span class="p">,</span>                        <span class="c1"># 1 reference channel</span>
+    <span class="n">frame_size</span><span class="o">=</span><span class="n">n</span><span class="p">,</span>
+    <span class="n">hop_size</span><span class="o">=</span><span class="n">n</span><span class="p">,</span>
+    <span class="n">n_lags</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">scaling</span><span class="o">=</span><span class="s2">"normalized"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">best_delay</span><span class="p">,</span> <span class="n">best_channel</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">peak</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</code></pre></div>
+<p>Output:</p>
+<div class="highlight"><pre><span></span><code>240.0 1 0.998
+</code></pre></div>
+<p>For M×M pairing, pass an <code>(samples, M)</code> reference with the same channel count
+as the test signal; the helper pairs <code>(1,1), (2,2), …</code> and returns the
+strongest pair. Other channel-count combinations raise <code>ValueError</code>.</p>
+<h3 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>xcorr-signals<span class="w"> </span>delay-from-average<span class="w"> </span>test.wav<span class="w"> </span>reference.wav
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>delay,test_channel,reference_channel
+240,1,1
+</code></pre></div>
+<p>The CLI uses 1-indexed channels. Other commands:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Track delay over time (per-frame)</span>
 xcorr-signals<span class="w"> </span>delay-vs-time<span class="w"> </span>test.wav<span class="w"> </span>reference.wav<span class="w"> </span>-f<span class="w"> </span><span class="m">4096</span><span class="w"> </span>-H<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-o<span class="w"> </span>delays.csv
 
 <span class="c1"># Cross-correlation values for every lag</span>
@@ -1768,6 +1916,20 @@ xcorr-signals<span class="w"> </span>compensate-delay<span class="w"> </span>tes
 </tr>
 </tbody>
 </table>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The test and reference must share related, non-periodic content with a
+  distinct correlation peak. Periodic tones can produce multiple equally
+  strong peaks; independent noise or silence gives no meaningful delay. Use
+  noise bursts with silence margins (as above) for a clean result.</li>
+<li><code>n_lags</code> bounds the search to <code>[-n_lags, +n_lags]</code> samples. Delays outside
+  that window are not visible to the estimator.</li>
+<li>Results are whole-sample lags; there is no sub-sample interpolation.</li>
+<li>CLI inputs must have the same sample rate. Unequal signal lengths are
+  zero-padded to the longer side. Multi-channel pairing accepts one reference
+  channel or equal test/reference channel counts; other combinations raise
+  <code>ValueError</code>.</li>
+</ul>
 <h2 id="environment-variables">Environment variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1794,15 +1956,17 @@ xcorr-signals<span class="w"> </span>compensate-delay<span class="w"> </span>tes
 <div class="highlight"><pre><span></span><code><span class="c1"># Clone and set up</span>
 git<span class="w"> </span>clone<span class="w"> </span>https://github.com/jr2804/xcorr-signals.git
 <span class="nb">cd</span><span class="w"> </span>xcorr-signals
-mise<span class="w"> </span>dev<span class="w">          </span><span class="c1"># install deps + Rust toolchain</span>
+mise<span class="w"> </span>dev<span class="w">          </span><span class="c1"># install Python dependencies</span>
 
 <span class="c1"># Build Rust extension</span>
 mise<span class="w"> </span>run<span class="w"> </span>build-rust
 
 <span class="c1"># Run tests + quality checks</span>
 mise<span class="w"> </span><span class="nb">test</span><span class="w">         </span><span class="c1"># pytest with coverage</span>
-mise<span class="w"> </span>lint<span class="w">         </span><span class="c1"># ruff + ty + codespell</span>
-mise<span class="w"> </span>all<span class="w">          </span><span class="c1"># test + lint + format in one pass</span>
+mise<span class="w"> </span>lint<span class="w">         </span><span class="c1"># ruff</span>
+mise<span class="w"> </span>spell<span class="w">        </span><span class="c1"># codespell</span>
+mise<span class="w"> </span>format<span class="w">       </span><span class="c1"># pyreorder + ruff</span>
+mise<span class="w"> </span>all<span class="w">          </span><span class="c1"># test + lint + spell + format + docs</span>
 
 <span class="c1"># Documentation</span>
 mise<span class="w"> </span>docs<span class="w">         </span><span class="c1"># build static site</span>
@@ -1830,10 +1994,11 @@ mise<span class="w"> </span>docs<span class="w">         </span><span class="c1"
 </tbody>
 </table>
 <p>Releases are automatic. Each push to <code>main</code> creates the next <code>YYYY.M.N</code>
-CalVer tag, builds one <code>manylinux_2_34</code> CPython 3.13+ abi3 wheel plus an sdist, publishes
-them to PyPI via trusted publishing, and creates a GitHub release. Include
-<code>[skip release]</code> anywhere in the HEAD commit message to suppress a release;
-the post-release version-stamp commit does this automatically.</p>
+CalVer tag, builds one <code>manylinux_2_34</code> CPython 3.13+ abi3 wheel plus an
+sdist, publishes them to PyPI via trusted publishing, and creates a GitHub
+release. Include <code>[skip release]</code> anywhere in the HEAD commit message to
+suppress a release; the post-release version-stamp commit does this
+automatically.</p>
 <h2 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h2>
 <p>See <a href="https://jr2804.github.io/xcorr-signals/contributing/">Contributing</a> and
 <a href="https://jr2804.github.io/xcorr-signals/code_of_conduct/">Code of Conduct</a>.</p>
@@ -1988,7 +2153,7 @@ the post-release version-stamp commit does this automatically.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":".","features":["announce.dismiss","content.action.edit","content.action.view","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","search.highlight","toc.follow"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="./assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="./assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
         <script src="./javascripts/mathjax.js"></script>
